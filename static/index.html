@@ -46,7 +46,7 @@
 
         /* Navbar matching Screenshot 1 */
         header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.9rem 2.5rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        header .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
         .logo-box { width: 34px; height: 34px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px var(--accent-glow); }
         .brand-text { font-family: 'Manrope', sans-serif; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
         .brand-text span { color: var(--accent); }
@@ -78,35 +78,35 @@
 
         .btn-analyze { width: 100%; background: var(--accent); color: #ffffff; border: none; padding: 1rem; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1rem; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 14px var(--accent-glow); transition: all 0.2s; margin-top: 1.25rem; }
         .btn-analyze:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 18px var(--accent-glow); }
+        .btn-analyze:disabled { opacity: 0.7; cursor: wait; }
 
         /* Right Panel - Natural Scrolling Flow */
-        .output-panel { display: flex; flex-direction: column; gap: 1.25rem; }
+        .output-panel { display: flex; flex-direction: column; gap: 1.5rem; }
 
         .right-header { font-family: 'Manrope', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 0.25rem; }
 
-        /* 1. Original Wording Card matching Screenshot 1 */
+        /* Sections */
         .orig-wording-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); font-style: italic; }
         .orig-wording-card strong { color: var(--text); font-style: normal; font-weight: 700; }
 
-        /* 2. Review Progress matching Screenshot 1 */
         .progress-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
         .progress-header { display: flex; justify-content: space-between; align-items: center; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1rem; }
         .progress-track { height: 7px; background: var(--surface-hover); border-radius: 99px; overflow: hidden; }
         .progress-bar-fill { height: 100%; background: #10b981; border-radius: 99px; transition: width 0.4s ease; box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
 
-        /* 3. Deliverables Checklist matching Screenshot 1 */
         .deliverables-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
         .deliverables-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; }
 
         .deliverable-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1.15rem; display: flex; align-items: center; gap: 0.85rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
         .deliverable-item:hover { border-color: var(--accent); background: var(--surface-hover); }
 
-        .check-circle { width: 22px; height: 22px; border-radius: 6px; background: #10b981; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; }
-        .check-circle.unapproved { background: transparent; border: 2px solid var(--border); }
+        /* Polished Checklist Icons */
+        .check-circle { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; color: transparent; }
+        .check-circle.checked { background: #10b981; border-color: #10b981; color: white; }
         .check-circle svg { width: 14px; height: 14px; stroke-width: 3.5; }
 
-        /* 4. Requirement Review Cards */
         .requirements-section { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem; }
+        .section-header-row { display: flex; justify-content: space-between; align-items: center; }
         .section-subtitle { font-family: 'Manrope', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); }
 
         .point-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; border-left: 5px solid var(--border); }
@@ -130,31 +130,31 @@
         .btn-act.act-approved { background: var(--emerald); color: white; border-color: var(--emerald); }
         .btn-act.act-rejected { background: var(--rose); color: white; border-color: var(--rose); }
 
-        /* 5. Editable Brief */
-        .editable-brief-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
-        .brief-textarea { width: 100%; height: 220px; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.85rem; line-height: 1.5; resize: vertical; outline: none; }
-        .brief-textarea:focus { border-color: var(--accent); }
+        .brief-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+        .brief-content { width: 100%; height: 220px; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.85rem; line-height: 1.5; resize: vertical; outline: none; }
+        .brief-view { white-space: pre-wrap; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.6; color: var(--text); padding: 1rem; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); max-height: 300px; overflow-y: auto; }
 
-        /* 6. Questions for the Client */
+        .header-actions { display: flex; gap: 0.5rem; }
+        .btn-icon { background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-icon.primary { background: var(--accent); border-color: var(--accent); color: white; }
+
         .questions-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
-        .questions-header { display: flex; justify-content: space-between; align-items: center; }
         .question-row { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
         .question-text { font-size: 0.9rem; font-weight: 500; }
         .btn-copy-sm { background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
-        .btn-copy-sm:hover { border-color: var(--accent); color: var(--accent); }
-
-        .btn-copy-all { background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); padding: 0.6rem 1.25rem; font-weight: 700; font-size: 0.85rem; border-radius: 8px; cursor: pointer; align-self: flex-start; }
-        .btn-copy-all:hover { border-color: var(--accent); color: var(--accent); }
 
         .empty-placeholder { text-align: center; padding: 6rem 2rem; color: var(--text-muted); }
         .empty-placeholder svg { width: 56px; height: 56px; opacity: 0.2; margin-bottom: 1rem; }
+
+        .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--surface); border: 1px solid var(--accent); color: var(--text); padding: 0.75rem 1.5rem; border-radius: 8px; box-shadow: 0 10px 30px var(--shadow); z-index: 1000; display: none; animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp { from { transform: translateY(1rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     </style>
 </head>
 <body data-theme="dark">
     <header>
         <a href="#" class="brand">
             <div class="logo-box">
-                <!-- Blue Document & Checklist Icon matching Screenshot 1 -->
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
@@ -170,39 +170,33 @@
     </header>
 
     <main>
-        <!-- Left Panel (approx 38%) -->
         <div class="input-panel">
             <div class="card">
                 <h2 class="panel-heading">Project Request</h2>
                 <div class="textarea-box">
-                    <textarea id="request-input" placeholder="Paste your client's idea, even if it's incomplete or unclear. BriefReady will identify what's clear, what's uncertain, and what's missing..." oninput="updateCharCount()"></textarea>
+                    <textarea id="request-input" placeholder="Paste your client's request here. Even if the requirements are vague or incomplete, BriefReady will help identify what's clear, what's uncertain, and what's missing..." oninput="onInputChange()"></textarea>
                     <div class="textarea-meta">
                         <span id="char-count">0 characters</span>
                         <button class="clear-btn" onclick="clearTextarea()">✕ Clear text</button>
                     </div>
                 </div>
-
                 <div class="chips-row">
                     <span class="chip" onclick="loadSample('bakery')">Bakery Web</span>
                     <span class="chip" onclick="loadSample('saas')">SaaS Dashboard</span>
                     <span class="chip" onclick="loadSample('mobile')">Pet Walking App</span>
                 </div>
-
                 <button class="btn-analyze" id="analyze-btn" onclick="runAnalysis()">Analyze & Generate Brief</button>
             </div>
         </div>
 
-        <!-- Right Panel (approx 62%) -->
         <div class="output-panel">
-            <div id="results-container" style="display: none; flex-direction: column; gap: 1.25rem;">
+            <div id="results-container" style="display: none; flex-direction: column; gap: 1.5rem;">
                 <h2 class="right-header">Structured Brief & Checklist</h2>
 
-                <!-- 1. Original Wording Card matching Screenshot 1 -->
                 <div class="orig-wording-card" id="orig-wording">
                     <strong>Original Wording:</strong> "<span id="orig-text"></span>"
                 </div>
 
-                <!-- 2. Review Progress matching Screenshot 1 -->
                 <div class="progress-box">
                     <div class="progress-header">
                         <span>Review Progress</span>
@@ -213,38 +207,42 @@
                     </div>
                 </div>
 
-                <!-- 3. Deliverables Checklist matching Screenshot 1 -->
                 <div class="deliverables-box">
                     <div class="deliverables-label">📁 DELIVERABLES CHECKLIST</div>
                     <div id="deliverables-list" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
                 </div>
 
-                <!-- 4. Requirement Review -->
                 <div class="requirements-section">
                     <div class="section-subtitle">Requirement Review</div>
                     <div id="requirements-list" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
                 </div>
 
-                <!-- 5. Editable Structured Brief -->
-                <div class="editable-brief-card">
-                    <div class="section-subtitle">Editable Structured Brief</div>
-                    <textarea class="brief-textarea" id="editable-brief" spellcheck="false"></textarea>
+                <div class="brief-card">
+                    <div class="section-header-row">
+                        <div class="section-subtitle">Structured Brief</div>
+                        <div class="header-actions">
+                            <button id="edit-brief-btn" class="btn-icon" onclick="toggleEditBrief()">✎ Edit</button>
+                            <button id="save-brief-btn" class="btn-icon primary" style="display:none;" onclick="saveBrief()">✓ Save</button>
+                            <button id="cancel-brief-btn" class="btn-icon" style="display:none;" onclick="cancelEditBrief()">✕ Cancel</button>
+                            <button class="btn-icon" onclick="copyBrief()">📋 Copy</button>
+                        </div>
+                    </div>
+                    <div id="brief-view" class="brief-view"></div>
+                    <textarea id="brief-edit" class="brief-content" style="display:none;"></textarea>
                 </div>
 
-                <!-- 6. Questions for the Client -->
                 <div class="questions-card">
                     <div class="questions-header">
                         <div>
                             <div class="section-subtitle">Questions for the Client</div>
                             <div style="font-size: 0.85rem; color: var(--text-muted);">Resolve the remaining uncertainties before moving forward.</div>
                         </div>
-                        <button class="btn-copy-all" onclick="copyAllQuestions()">Copy All Questions</button>
+                        <button class="btn-copy-sm" style="font-weight: 700; padding: 0.6rem 1.25rem; border-radius: 8px;" onclick="copyAllQuestions()">Copy All Questions</button>
                     </div>
                     <div id="questions-list" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
                 </div>
             </div>
 
-            <!-- Initial Empty State -->
             <div class="card empty-placeholder" id="empty-state">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -252,11 +250,13 @@
                     <line x1="12" y1="18" x2="12" y2="12"></line>
                     <line x1="9" y1="15" x2="15" y2="15"></line>
                 </svg>
-                <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;">Your project brief starts here</h3>
-                <p style="font-size: 0.9rem; max-width: 360px; margin: 0 auto;">Paste a client message on the left and click "Analyze & Generate Brief" to structure your scope.</p>
+                <h3 id="empty-heading" style="font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;">Your project brief starts here</h3>
+                <p id="empty-desc" style="font-size: 0.9rem; max-width: 360px; margin: 0 auto;">Enter your project requirements to generate a structured brief and deliverables checklist.</p>
             </div>
         </div>
     </main>
+
+    <div id="toast" class="toast"></div>
 
     <script>
         const samples = {
@@ -266,13 +266,23 @@
         };
 
         let currentData = null;
-        let deliverableApprovals = {};
+        let deliverableChecked = {};
         let pointApprovals = {};
+        let isEditingBrief = false;
+        let savedBriefContent = "";
 
-        function loadSample(key) {
-            const input = document.getElementById('request-input');
-            input.value = samples[key];
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 2500);
+        }
+
+        function onInputChange() {
             updateCharCount();
+            if (!document.getElementById('request-input').value.trim()) {
+                resetUI();
+            }
         }
 
         function updateCharCount() {
@@ -283,6 +293,15 @@
         function clearTextarea() {
             document.getElementById('request-input').value = '';
             updateCharCount();
+            resetUI();
+        }
+
+        function resetUI() {
+            currentData = null;
+            document.getElementById('results-container').style.display = 'none';
+            document.getElementById('empty-state').style.display = 'block';
+            document.getElementById('empty-heading').textContent = "No project request yet";
+            document.getElementById('empty-desc').textContent = "Enter your project requirements to generate a structured brief and deliverables checklist.";
         }
 
         function toggleTheme() {
@@ -294,20 +313,14 @@
             document.getElementById('theme-label').textContent = next === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
         }
 
-        // Initialize Theme from localStorage
-        window.addEventListener('DOMContentLoaded', () => {
-            const saved = localStorage.getItem('briefready_theme') || 'dark';
-            document.body.setAttribute('data-theme', saved);
-            document.getElementById('theme-icon').textContent = saved === 'dark' ? '🌙' : '☀️';
-            document.getElementById('theme-label').textContent = saved === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
-        });
+        function loadSample(key) {
+            document.getElementById('request-input').value = samples[key];
+            updateCharCount();
+        }
 
         async function runAnalysis() {
             const text = document.getElementById('request-input').value.trim();
-            if (!text) {
-                alert("Please enter a project request first.");
-                return;
-            }
+            if (!text) return;
 
             const btn = document.getElementById('analyze-btn');
             btn.disabled = true;
@@ -324,11 +337,9 @@
                 if (!res.ok) throw new Error(data.detail || "Analysis failed");
 
                 currentData = data;
-                deliverableApprovals = {};
+                deliverableChecked = {}; // Start 0% as per requirements
                 pointApprovals = {};
-
-                // Default all deliverables to approved initially for good UX
-                data.deliverables.forEach((_, i) => deliverableApprovals[i] = true);
+                isEditingBrief = false;
 
                 renderResults(text);
             } catch (err) {
@@ -340,36 +351,34 @@
         }
 
         function toggleDeliverable(idx) {
-            deliverableApprovals[idx] = !deliverableApprovals[idx];
+            deliverableChecked[idx] = !deliverableChecked[idx];
             updateProgress();
             renderDeliverables();
-            updateBriefText();
         }
 
         function setPointApproval(id, status) {
             pointApprovals[id] = status;
             renderRequirements();
-            updateBriefText();
         }
 
         function updateProgress() {
             if (!currentData || !currentData.deliverables) return;
             const total = currentData.deliverables.length;
-            const approved = Object.values(deliverableApprovals).filter(Boolean).length;
-            const percent = total > 0 ? Math.round((approved / total) * 100) : 0;
+            const checkedCount = Object.values(deliverableChecked).filter(Boolean).length;
+            const percent = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
 
-            document.getElementById('progress-stats').textContent = `${approved} / ${total} Approved (${percent}%)`;
+            document.getElementById('progress-stats').textContent = `${checkedCount} / ${total} Approved (${percent}%)`;
             document.getElementById('progress-bar').style.width = `${percent}%`;
         }
 
         function renderDeliverables() {
             const list = document.getElementById('deliverables-list');
             list.innerHTML = currentData.deliverables.map((d, i) => {
-                const isApproved = !!deliverableApprovals[i];
+                const isChecked = !!deliverableChecked[i];
                 return `
                     <div class="deliverable-item" onclick="toggleDeliverable(${i})">
-                        <div class="check-circle ${isApproved ? '' : 'unapproved'}">
-                            ${isApproved ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                        <div class="check-circle ${isChecked ? 'checked' : ''}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         </div>
                         <span>${d}</span>
                     </div>
@@ -390,7 +399,6 @@
                         <div class="point-title">${p.text}</div>
                         ${p.quote ? `<div class="point-evidence">"${p.quote}"</div>` : ''}
                         ${p.why_it_matters ? `<div class="point-why"><strong>Why it matters:</strong> ${p.why_it_matters}</div>` : ''}
-
                         <div class="action-btns">
                             <button class="btn-act ${status === 'approved' ? 'act-approved' : ''}" onclick="setPointApproval('${p.id}', 'approved')">✓ Approve</button>
                             <button class="btn-act ${status === 'rejected' ? 'act-rejected' : ''}" onclick="setPointApproval('${p.id}', 'rejected')">✕ Reject</button>
@@ -400,71 +408,92 @@
             }).join('');
         }
 
-        function updateBriefText() {
-            if (!currentData) return;
+        function generateBriefText() {
             let brief = `PROJECT BRIEF: ${currentData.deliverables[0] || 'Client Project'}\n\n`;
+            brief += `DELIVERABLES:\n${currentData.deliverables.map(d => `- ${d}`).join('\n')}\n\n`;
+            brief += `CORE FEATURES:\n${currentData.features.map(f => `- ${f}`).join('\n')}\n\n`;
+            brief += `CONSTRAINTS & TIMELINE:\n${currentData.dates.map(dt => `- Timeline: ${dt}`).join('\n')}\n`;
+            brief += `${currentData.constraints.map(c => `- Constraint: ${c}`).join('\n')}\n\n`;
+            brief += `REQUIREMENTS SUMMARY:\n`;
+            currentData.points.forEach(p => { brief += `[${p.category}] ${p.text}\n`; });
+            return brief;
+        }
 
-            brief += `DELIVERABLES:\n`;
-            currentData.deliverables.forEach((d, i) => {
-                brief += `- [${deliverableApprovals[i] ? 'x' : ' '}] ${d}\n`;
-            });
+        function toggleEditBrief() {
+            isEditingBrief = true;
+            savedBriefContent = document.getElementById('brief-view').textContent;
+            document.getElementById('brief-view').style.display = 'none';
+            document.getElementById('brief-edit').style.display = 'block';
+            document.getElementById('brief-edit').value = savedBriefContent;
+            document.getElementById('edit-brief-btn').style.display = 'none';
+            document.getElementById('save-brief-btn').style.display = 'inline-flex';
+            document.getElementById('cancel-brief-btn').style.display = 'inline-flex';
+        }
 
-            brief += `\nCORE FEATURES:\n`;
-            currentData.features.forEach(f => brief += `- ${f}\n`);
+        function saveBrief() {
+            isEditingBrief = false;
+            const newContent = document.getElementById('brief-edit').value;
+            document.getElementById('brief-view').textContent = newContent;
+            document.getElementById('brief-view').style.display = 'block';
+            document.getElementById('brief-edit').style.display = 'none';
+            document.getElementById('edit-brief-btn').style.display = 'inline-flex';
+            document.getElementById('save-brief-btn').style.display = 'none';
+            document.getElementById('cancel-brief-btn').style.display = 'none';
+            showToast("Brief saved successfully!");
+        }
 
-            brief += `\nCONSTRAINTS & TIMELINE:\n`;
-            currentData.dates.forEach(dt => brief += `- Timeline: ${dt}\n`);
-            currentData.constraints.forEach(c => brief += `- Constraint: ${c}\n`);
+        function cancelEditBrief() {
+            isEditingBrief = false;
+            document.getElementById('brief-view').style.display = 'block';
+            document.getElementById('brief-edit').style.display = 'none';
+            document.getElementById('edit-brief-btn').style.display = 'inline-flex';
+            document.getElementById('save-brief-btn').style.display = 'none';
+            document.getElementById('cancel-brief-btn').style.display = 'none';
+        }
 
-            brief += `\nREQUIREMENTS STATUS:\n`;
-            currentData.points.forEach(p => {
-                const st = (pointApprovals[p.id] || 'Pending').toUpperCase();
-                brief += `[${p.category}] ${p.text} — Review: ${st}\n`;
-            });
-
-            document.getElementById('editable-brief').value = brief;
+        function copyBrief() {
+            const content = document.getElementById('brief-view').textContent;
+            navigator.clipboard.writeText(content).then(() => showToast("Structured brief copied!")).catch(() => alert("Failed to copy."));
         }
 
         function renderQuestions() {
             const list = document.getElementById('questions-list');
             const questions = currentData.clarification_questions || [];
-
             if (questions.length === 0) {
                 list.innerHTML = '<div style="color:var(--emerald); font-weight:600; padding:1rem 0;">No further clarification needed. The requirements are clear.</div>';
                 return;
             }
-
             list.innerHTML = questions.map((q, i) => `
                 <div class="question-row">
                     <span class="question-text">${i + 1}. ${q}</span>
-                    <button class="btn-copy-sm" onclick="copyQuestion('${q.replace(/'/g, "\\'")}')">Copy</button>
+                    <button class="btn-copy-sm" onclick="navigator.clipboard.writeText('${q.replace(/'/g, "\\'")}'); showToast('Question copied!')">Copy</button>
                 </div>
             `).join('');
-        }
-
-        function copyQuestion(text) {
-            navigator.clipboard.writeText(text);
-            alert("Copied question to clipboard!");
         }
 
         function copyAllQuestions() {
             if (!currentData || !currentData.clarification_questions) return;
             const allText = currentData.clarification_questions.map((q, i) => `${i + 1}. ${q}`).join('\n');
-            navigator.clipboard.writeText(allText);
-            alert("All questions copied to clipboard!");
+            navigator.clipboard.writeText(allText).then(() => showToast("All questions copied!"));
         }
 
         function renderResults(originalText) {
             document.getElementById('empty-state').style.display = 'none';
             document.getElementById('results-container').style.display = 'flex';
             document.getElementById('orig-text').textContent = originalText;
-
             renderDeliverables();
             updateProgress();
             renderRequirements();
-            updateBriefText();
+            document.getElementById('brief-view').textContent = generateBriefText();
             renderQuestions();
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('briefready_theme') || 'dark';
+            document.body.setAttribute('data-theme', saved);
+            document.getElementById('theme-icon').textContent = saved === 'dark' ? '🌙' : '☀️';
+            document.getElementById('theme-label').textContent = saved === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        });
     </script>
 </body>
 </html>
