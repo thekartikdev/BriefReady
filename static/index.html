@@ -9,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Palette matching Screenshot 1 */
             --bg: #0b0f17;
             --surface: #141b29;
             --surface-hover: #1b2436;
@@ -44,8 +43,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
 
-        /* Navbar matching Screenshot 1 */
-        header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.9rem 2.5rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.9rem 2.5rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px var(--shadow); }
         header .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
         .logo-box { width: 34px; height: 34px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px var(--accent-glow); }
         .brand-text { font-family: 'Manrope', sans-serif; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
@@ -54,18 +52,16 @@
         .theme-toggle-btn { background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
         .theme-toggle-btn:hover { border-color: var(--accent); }
 
-        /* Main Workspace 38% / 62% layout */
-        main { display: grid; grid-template-columns: 38% 62%; gap: 28px; padding: 2rem 2.5rem; max-width: 1600px; margin: 0 auto; width: 100%; align-items: start; }
+        main { display: grid; grid-template-columns: 38% 62%; gap: 32px; padding: 2rem 2.5rem; max-width: 1600px; margin: 0 auto; width: 100%; align-items: start; }
         @media (max-width: 1100px) { main { grid-template-columns: 1fr; padding: 1.5rem; } .input-panel { position: static; } }
 
-        /* Left Panel - Sticky */
         .input-panel { position: sticky; top: 85px; display: flex; flex-direction: column; gap: 1.25rem; }
         .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; box-shadow: 0 10px 30px var(--shadow); }
 
         .panel-heading { font-family: 'Manrope', sans-serif; font-size: 1.25rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text); letter-spacing: -0.02em; }
 
         .textarea-box { position: relative; }
-        textarea { width: 100%; height: 260px; background: var(--bg); border: 1.5px solid #2a3754; color: var(--text); padding: 1.25rem; border-radius: 12px; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.6; resize: vertical; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+        textarea { width: 100%; height: 280px; background: var(--bg); border: 1.5px solid #2a3754; color: var(--text); padding: 1.25rem; border-radius: 12px; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.6; resize: vertical; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
         textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
 
         .textarea-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }
@@ -80,12 +76,9 @@
         .btn-analyze:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 18px var(--accent-glow); }
         .btn-analyze:disabled { opacity: 0.7; cursor: wait; }
 
-        /* Right Panel - Natural Scrolling Flow */
         .output-panel { display: flex; flex-direction: column; gap: 1.5rem; }
-
         .right-header { font-family: 'Manrope', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 0.25rem; }
 
-        /* Sections */
         .orig-wording-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); font-style: italic; }
         .orig-wording-card strong { color: var(--text); font-style: normal; font-weight: 700; }
 
@@ -100,13 +93,12 @@
         .deliverable-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1.15rem; display: flex; align-items: center; gap: 0.85rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
         .deliverable-item:hover { border-color: var(--accent); background: var(--surface-hover); }
 
-        /* Polished Checklist Icons */
-        .check-circle { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; color: transparent; }
+        .check-circle { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; color: transparent; background: transparent; }
         .check-circle.checked { background: #10b981; border-color: #10b981; color: white; }
         .check-circle svg { width: 14px; height: 14px; stroke-width: 3.5; }
 
         .requirements-section { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem; }
-        .section-header-row { display: flex; justify-content: space-between; align-items: center; }
+        .section-header-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 1rem; }
         .section-subtitle { font-family: 'Manrope', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); }
 
         .point-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; border-left: 5px solid var(--border); }
@@ -122,17 +114,15 @@
 
         .point-title { font-size: 1rem; font-weight: 700; }
         .point-evidence { font-size: 0.85rem; color: var(--text-muted); font-style: italic; background: var(--bg); padding: 0.65rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); }
-        .point-why { font-size: 0.85rem; color: var(--text-muted); background: var(--bg); padding: 0.75rem; border-radius: 6px; border-left: 2px solid var(--accent); }
-        .point-why strong { color: var(--accent); }
 
         .action-btns { display: flex; gap: 0.6rem; margin-top: 0.25rem; }
         .btn-act { font-size: 0.8rem; font-weight: 700; padding: 0.4rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
-        .btn-act.act-approved { background: var(--emerald); color: white; border-color: var(--emerald); }
-        .btn-act.act-rejected { background: var(--rose); color: white; border-color: var(--rose); }
+        .btn-act.act-approved { background: var(--emerald); border-color: var(--emerald); color: white; }
+        .btn-act.act-rejected { background: var(--rose); border-color: var(--rose); color: white; }
 
         .brief-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
-        .brief-content { width: 100%; height: 220px; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.85rem; line-height: 1.5; resize: vertical; outline: none; }
-        .brief-view { white-space: pre-wrap; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.6; color: var(--text); padding: 1rem; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); max-height: 300px; overflow-y: auto; }
+        .brief-content { width: 100%; height: 350px; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 1.25rem; border-radius: 10px; font-family: 'Inter', monospace; font-size: 0.9rem; line-height: 1.6; resize: vertical; outline: none; }
+        .brief-view { white-space: pre-wrap; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.6; color: var(--text); padding: 1.25rem; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); max-height: 400px; overflow-y: auto; }
 
         .header-actions { display: flex; gap: 0.5rem; }
         .btn-icon { background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -140,15 +130,24 @@
         .btn-icon.primary { background: var(--accent); border-color: var(--accent); color: white; }
 
         .questions-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
-        .question-row { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-        .question-text { font-size: 0.9rem; font-weight: 500; }
-        .btn-copy-sm { background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .questions-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; width: 100%; }
+        @media (max-width: 768px) { .questions-header { flex-direction: column; align-items: stretch; } }
 
-        .empty-placeholder { text-align: center; padding: 6rem 2rem; color: var(--text-muted); }
-        .empty-placeholder svg { width: 56px; height: 56px; opacity: 0.2; margin-bottom: 1rem; }
+        .question-row { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; transition: border-color 0.2s; }
+        .question-row:hover { border-color: var(--accent); }
+        .question-text { font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
 
-        .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--surface); border: 1px solid var(--accent); color: var(--text); padding: 0.75rem 1.5rem; border-radius: 8px; box-shadow: 0 10px 30px var(--shadow); z-index: 1000; display: none; animation: slideUp 0.3s ease-out; }
-        @keyframes slideUp { from { transform: translateY(1rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .btn-copy-sm { background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); padding: 0.45rem 0.9rem; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .btn-copy-sm:hover { border-color: var(--accent); color: var(--accent); }
+
+        .empty-placeholder { text-align: center; padding: 6.5rem 2rem; color: var(--text-muted); }
+        .empty-placeholder svg { width: 56px; height: 56px; opacity: 0.2; margin-bottom: 1.25rem; }
+
+        .validation-card { background: var(--surface); border: 1px solid var(--rose); border-radius: 16px; padding: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; box-shadow: 0 10px 40px rgba(244, 63, 94, 0.12); }
+        .validation-card h3 { font-family: 'Manrope', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--rose); display: flex; align-items: center; gap: 0.6rem; }
+        .validation-card p { font-size: 1rem; line-height: 1.7; color: var(--text-muted); }
+
+        .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--surface); border: 1px solid var(--accent); color: var(--text); padding: 0.85rem 1.6rem; border-radius: 10px; box-shadow: 0 10px 30px var(--shadow); z-index: 1000; display: none; font-weight: 600; }
     </style>
 </head>
 <body data-theme="dark">
@@ -186,6 +185,9 @@
                     <span class="chip" onclick="loadSample('mobile')">Pet Walking App</span>
                 </div>
                 <button class="btn-analyze" id="analyze-btn" onclick="runAnalysis()">Analyze & Generate Brief</button>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; font-style: italic;">
+                Demo Mode — AI-powered analysis coming soon.
             </div>
         </div>
 
@@ -237,9 +239,22 @@
                             <div class="section-subtitle">Questions for the Client</div>
                             <div style="font-size: 0.85rem; color: var(--text-muted);">Resolve the remaining uncertainties before moving forward.</div>
                         </div>
-                        <button class="btn-copy-sm" style="font-weight: 700; padding: 0.6rem 1.25rem; border-radius: 8px;" onclick="copyAllQuestions()">Copy All Questions</button>
+                        <button class="btn-copy-sm" style="font-weight: 700; padding: 0.65rem 1.3rem; border-radius: 9px;" onclick="copyAllQuestions()">Copy All Questions</button>
                     </div>
                     <div id="questions-list" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+                </div>
+            </div>
+
+            <div class="validation-card" id="validation-state" style="display: none;">
+                <h3>⚠️ Let's start with a project idea!</h3>
+                <p>Your request doesn't seem to contain enough project details. BriefReady works best when you describe what you want to build, its main features, or the problem you're trying to solve.</p>
+                <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-top: 0.5rem;">
+                    <p style="font-weight: 700; color: var(--text); margin-bottom: 0.85rem;">Not sure how to start? Try one of our sample projects below to explore how BriefReady works.</p>
+                    <div class="chips-row" style="margin-top: 0;">
+                        <span class="chip" onclick="loadSample('bakery')">Bakery Web</span>
+                        <span class="chip" onclick="loadSample('saas')">SaaS Dashboard</span>
+                        <span class="chip" onclick="loadSample('mobile')">Pet Walking App</span>
+                    </div>
                 </div>
             </div>
 
@@ -275,7 +290,10 @@
             const toast = document.getElementById('toast');
             toast.textContent = msg;
             toast.style.display = 'block';
-            setTimeout(() => toast.style.display = 'none', 2500);
+            toast.style.animation = 'none';
+            void toast.offsetWidth;
+            toast.style.animation = 'slideUp 0.3s ease-out';
+            setTimeout(() => toast.style.display = 'none', 3000);
         }
 
         function onInputChange() {
@@ -298,7 +316,10 @@
 
         function resetUI() {
             currentData = null;
+            deliverableChecked = {};
+            pointApprovals = {};
             document.getElementById('results-container').style.display = 'none';
+            document.getElementById('validation-state').style.display = 'none';
             document.getElementById('empty-state').style.display = 'block';
             document.getElementById('empty-heading').textContent = "No project request yet";
             document.getElementById('empty-desc').textContent = "Enter your project requirements to generate a structured brief and deliverables checklist.";
@@ -316,11 +337,29 @@
         function loadSample(key) {
             document.getElementById('request-input').value = samples[key];
             updateCharCount();
+            document.getElementById('validation-state').style.display = 'none';
+            document.getElementById('empty-state').style.display = 'block';
+        }
+
+        function isMeaninglessInput(text) {
+            const clean = text.trim().toLowerCase();
+            const invalidKeywords = ['hello', 'hi', 'test', 'how are you', 'abc', 'hey', 'sup', 'ok', 'yes', 'no'];
+            if (invalidKeywords.includes(clean)) return true;
+            if (clean.length < 5) return true;
+            if (/^(.)\1+$/.test(clean)) return true;
+            return false;
         }
 
         async function runAnalysis() {
             const text = document.getElementById('request-input').value.trim();
-            if (!text) return;
+            if (!text) { resetUI(); return; }
+
+            if (isMeaninglessInput(text)) {
+                document.getElementById('results-container').style.display = 'none';
+                document.getElementById('empty-state').style.display = 'none';
+                document.getElementById('validation-state').style.display = 'flex';
+                return;
+            }
 
             const btn = document.getElementById('analyze-btn');
             btn.disabled = true;
@@ -337,7 +376,7 @@
                 if (!res.ok) throw new Error(data.detail || "Analysis failed");
 
                 currentData = data;
-                deliverableChecked = {}; // Start 0% as per requirements
+                deliverableChecked = {};
                 pointApprovals = {};
                 isEditingBrief = false;
 
@@ -398,7 +437,6 @@
                         </div>
                         <div class="point-title">${p.text}</div>
                         ${p.quote ? `<div class="point-evidence">"${p.quote}"</div>` : ''}
-                        ${p.why_it_matters ? `<div class="point-why"><strong>Why it matters:</strong> ${p.why_it_matters}</div>` : ''}
                         <div class="action-btns">
                             <button class="btn-act ${status === 'approved' ? 'act-approved' : ''}" onclick="setPointApproval('${p.id}', 'approved')">✓ Approve</button>
                             <button class="btn-act ${status === 'rejected' ? 'act-rejected' : ''}" onclick="setPointApproval('${p.id}', 'rejected')">✕ Reject</button>
@@ -409,14 +447,51 @@
         }
 
         function generateBriefText() {
-            let brief = `PROJECT BRIEF: ${currentData.deliverables[0] || 'Client Project'}\n\n`;
-            brief += `DELIVERABLES:\n${currentData.deliverables.map(d => `- ${d}`).join('\n')}\n\n`;
-            brief += `CORE FEATURES:\n${currentData.features.map(f => `- ${f}`).join('\n')}\n\n`;
-            brief += `CONSTRAINTS & TIMELINE:\n${currentData.dates.map(dt => `- Timeline: ${dt}`).join('\n')}\n`;
-            brief += `${currentData.constraints.map(c => `- Constraint: ${c}`).join('\n')}\n\n`;
-            brief += `REQUIREMENTS SUMMARY:\n`;
-            currentData.points.forEach(p => { brief += `[${p.category}] ${p.text}\n`; });
-            return brief;
+            const d = currentData;
+            let b = `PROJECT BRIEF: ${d.deliverables[0] || 'Unlabeled Project'}\n`;
+            b += `====================================================\n\n`;
+
+            b += `1. PROJECT OVERVIEW\n`;
+            b += `-------------------\n`;
+            b += `This project entails the creation of ${d.deliverables.join(' and ')} based on initial client requirements.\n\n`;
+
+            b += `2. OBJECTIVES\n`;
+            b += `-------------\n`;
+            d.points.filter(p => p.category === 'Confirmed').forEach(p => b += `- ${p.text}\n`);
+            if (d.points.filter(p => p.category === 'Confirmed').length === 0) b += `- To be confirmed\n`;
+            b += `\n`;
+
+            b += `3. CORE FEATURES\n`;
+            b += `----------------\n`;
+            d.features.forEach(f => b += `- ${f}\n`);
+            if (d.features.length === 0) b += `- To be confirmed\n`;
+            b += `\n`;
+
+            b += `4. DELIVERABLES CHECKLIST\n`;
+            b += `-------------------------\n`;
+            d.deliverables.forEach(item => b += `[ ] ${item}\n`);
+            b += `\n`;
+
+            b += `5. TIMELINE & CONSTRAINTS\n`;
+            b += `-------------------------\n`;
+            d.dates.forEach(date => b += `- Deadline/Timeline: ${date}\n`);
+            d.constraints.forEach(c => b += `- Technical Constraint: ${c}\n`);
+            if (d.dates.length === 0 && d.constraints.length === 0) b += `- To be confirmed\n`;
+            b += `\n`;
+
+            b += `6. RESPONSIBILITIES\n`;
+            b += `-------------------\n`;
+            d.responsibilities.forEach(r => b += `- ${r}\n`);
+            if (d.responsibilities.length === 0) b += `- To be confirmed\n`;
+            b += `\n`;
+
+            b += `7. UNRESOLVED ITEMS\n`;
+            b += `-------------------\n`;
+            const unresolved = d.points.filter(p => p.category !== 'Confirmed');
+            unresolved.forEach(u => b += `[${u.category.toUpperCase()}] ${u.text} (Requires clarification)\n`);
+            if (unresolved.length === 0) b += `- All initial items confirmed.\n`;
+
+            return b;
         }
 
         function toggleEditBrief() {
@@ -432,8 +507,7 @@
 
         function saveBrief() {
             isEditingBrief = false;
-            const newContent = document.getElementById('brief-edit').value;
-            document.getElementById('brief-view').textContent = newContent;
+            document.getElementById('brief-view').textContent = document.getElementById('brief-edit').value;
             document.getElementById('brief-view').style.display = 'block';
             document.getElementById('brief-edit').style.display = 'none';
             document.getElementById('edit-brief-btn').style.display = 'inline-flex';
@@ -453,14 +527,14 @@
 
         function copyBrief() {
             const content = document.getElementById('brief-view').textContent;
-            navigator.clipboard.writeText(content).then(() => showToast("Structured brief copied!")).catch(() => alert("Failed to copy."));
+            navigator.clipboard.writeText(content).then(() => showToast("Brief copied to clipboard!"));
         }
 
         function renderQuestions() {
             const list = document.getElementById('questions-list');
             const questions = currentData.clarification_questions || [];
             if (questions.length === 0) {
-                list.innerHTML = '<div style="color:var(--emerald); font-weight:600; padding:1rem 0;">No further clarification needed. The requirements are clear.</div>';
+                list.innerHTML = '<div style="color:var(--emerald); font-weight:600; padding:1.5rem 0; border: 1px dashed var(--border); border-radius: 12px; text-align: center;">No further clarification needed. The requirements are clear.</div>';
                 return;
             }
             list.innerHTML = questions.map((q, i) => `
@@ -479,6 +553,7 @@
 
         function renderResults(originalText) {
             document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('validation-state').style.display = 'none';
             document.getElementById('results-container').style.display = 'flex';
             document.getElementById('orig-text').textContent = originalText;
             renderDeliverables();
@@ -491,9 +566,13 @@
         window.addEventListener('DOMContentLoaded', () => {
             const saved = localStorage.getItem('briefready_theme') || 'dark';
             document.body.setAttribute('data-theme', saved);
-            document.getElementById('theme-icon').textContent = saved === 'dark' ? '🌙' : '☀️';
-            document.getElementById('theme-label').textContent = saved === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+            updateThemeUI(saved);
         });
+
+        function updateThemeUI(theme) {
+            document.getElementById('theme-icon').textContent = theme === 'dark' ? '🌙' : '☀️';
+            document.getElementById('theme-label').textContent = theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        }
     </script>
 </body>
 </html>
