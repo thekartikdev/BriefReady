@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+
+# Recovery backup
+BriefReady_Backup_Before_Recovery/
+
+# OS files
+.DS_Store
+Thumbs.db
